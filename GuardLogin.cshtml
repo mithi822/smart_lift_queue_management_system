@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Guard Login";
+}
+
+<div class="bg-guard">
+    <div class="auth-card">
+        <h2>Guard Login</h2>
+
+        @if (TempData["Message"] != null)
+        {
+            <p style="color:lightgreen;">@TempData["Message"]</p>
+        }
+
+        <form asp-action="GuardLogin" method="post">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control" required />
+            </div>
+            <br />
+            <button type="submit" class="btn btn-primary">Login</button>
+            @if (ViewBag.Error != null)
+            {
+                <p style="color:#ff8080;">@ViewBag.Error</p>
+            }
+        </form>
+
+        <div style="margin-top:15px;">
+            <a asp-controller="Account" asp-action="GuardRegister">Have a registration code? <span class="link-action">Register here</span></a>
+        </div>
+    </div>
+</div>

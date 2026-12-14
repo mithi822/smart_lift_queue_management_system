@@ -1,0 +1,47 @@
+﻿@model IEnumerable<SmartLiftQueueSystem.Models.Queue>
+
+@{
+    ViewData["Title"] = "Queue History";
+}
+
+<h2>Student Dashboard</h2>
+
+<ul class="nav nav-tabs" style="margin-bottom:20px;">
+    <li class="nav-item">
+        <a class="nav-link" asp-controller="Queue" asp-action="Dashboard">Dashboard</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-controller="Queue" asp-action="NowBoarding">Now Boarding</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" asp-controller="Queue" asp-action="History">History</a>
+    </li>
+</ul>
+
+<div class="page-panel">
+    <a asp-controller="Queue" asp-action="ExportHistoryPdf" class="btn btn-outline-theme" style="margin-bottom:15px;">Download History</a>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Queue ID</th>
+                <th>Destination Floor</th>
+                <th>Lift</th>
+                <th>Status</th>
+                <th>Joined At</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.QueueId</td>
+                    <td>@item.DestinationFloor</td>
+                    <td>@item.Lift.Name</td>
+                    <td><span class="status-badge status-@item.Status.ToLower()">@item.Status</span></td>
+                    <td>@item.JoinedAt</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

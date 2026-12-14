@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="bg-student">
+    <div class="auth-card">
+        <h2>Student Login</h2>
+
+        @if (TempData["Message"] != null)
+        {
+            <p style="color:green;">@TempData["Message"]</p>
+        }
+
+        <form asp-action="Login" method="post">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control" required />
+            </div>
+            <br />
+            <button type="submit" class="btn btn-primary">Login</button>
+
+            @if (ViewBag.Error != null)
+            {
+                <p style="color:red;">@ViewBag.Error</p>
+            }
+        </form>
+
+        <div style="margin-top:15px;">
+            <a asp-controller="Account" asp-action="Register">New here? <span class="link-action">Register</span></a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+﻿@model SmartLiftQueueSystem.Models.Student
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="bg-student">
+    <div class="auth-card">
+        <h2>Student Registration</h2>
+
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="FullName" class="control-label"></label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="StudentIdNumber" class="control-label"></label>
+                <input asp-for="StudentIdNumber" class="form-control" />
+                <span asp-validation-for="StudentIdNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control" />
+            </div>
+
+            <br />
+            <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+
+        <div style="margin-top:15px;">
+            <a asp-controller="Account" asp-action="Login">Already have an account? <span class="link-action">Login</span></a>
+        </div>
+    </div>
+</div>

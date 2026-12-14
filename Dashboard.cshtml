@@ -1,0 +1,130 @@
+﻿@model IEnumerable<SmartLiftQueueSystem.Models.Lift>
+
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<h2>Student Dashboard</h2>
+
+<ul class="nav nav-tabs" style="margin-bottom:20px;">
+    <li class="nav-item">
+        <a class="nav-link active" asp-controller="Queue" asp-action="Dashboard">Dashboard</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-controller="Queue" asp-action="NowBoarding">Now Boarding</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-controller="Queue" asp-action="History">History</a>
+    </li>
+</ul>
+
+<div class="page-panel">
+
+    @if (TempData["Message"] != null)
+    {
+        <p style="color:green;">@TempData["Message"]</p>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <p style="color:red;">@TempData["Error"]</p>
+    }
+
+    @if (ViewBag.HasActiveQueue == true)
+    {
+        <h3>Your Current Queue Status</h3>
+
+        <div style="text-align:center; margin-bottom:20px;">
+            <div class="digital-display">POS @ViewBag.Position</div>
+        </div>
+
+        <table class="table">
+            <tr>
+                <th>Queue ID</th>
+                <td>@ViewBag.QueueId</td>
+            </tr>
+            <tr>
+                <th>Destination Floor</th>
+                <td>@ViewBag.DestinationFloor</td>
+            </tr>
+            <tr>
+                <th>Recommended Lift</th>
+                <td>@ViewBag.LiftName</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>
+                    <span class="status-badge status-@(ViewBag.Status.ToString().ToLower())">@ViewBag.Status</span>
+                </td>
+            </tr>
+            <tr>
+                <th>Estimated Waiting Time</th>
+                <td>@ViewBag.EstimatedMinutes minutes</td>
+            </tr>
+        </table>
+
+        @if (ViewBag.Status == "Waiting")
+        {
+            <form asp-action="Cancel" method="post">
+                <input type="hidden" name="queueId" value="@ViewBag.QueueId" />
+                <button type="submit" class="btn btn-danger">Cancel Queue</button>
+            </form>
+        }
+    }
+    else
+    {
+        @if (ViewBag.LastMessage != null)
+        {
+            <p style="color:#0B4C8A;">@ViewBag.LastMessage</p>
+        }
+
+        <h3>Join Queue</h3>
+
+        <form asp-action="Join" method="post">
+            <div class="form-group">
+                <label>Select Destination Floor</label>
+                <select name="destinationFloor" class="form-control" required style="max-width:250px;">
+                    <option value="">-- Select Floor --</option>
+                    @for (int i = 1; i <= 12; i++)
+                    {
+                        <option value="@i">Floor @i</option>
+                    }
+                </select>
+            </div>
+            <br />
+            <button type="submit" class="btn btn-primary">Join Queue</button>
+        </form>
+
+        <hr />
+        <h4>Lift Status</h4>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Lift</th>
+                    <th>Floors Served</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var lift in Model)
+                {
+                    <tr>
+                        <td>@lift.Name</td>
+                        <td>@lift.FloorsServed</td>
+                        <td>
+                            @if (lift.IsActive)
+                            {
+                                <span class="status-badge status-completed">Active</span>
+                            }
+                            else
+                            {
+                                <span class="status-badge status-expired">Under Maintenance</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</div>

@@ -1,0 +1,60 @@
+﻿@model IEnumerable<SmartLiftQueueSystem.Models.Lift>
+@{
+    ViewData["Title"] = "Join Queue";
+}
+
+<h2>Join Queue</h2>
+@if (TempData["Message"] != null)
+{
+    <p style="color:green;">@TempData["Message"]</p>
+}
+<h4>Lift Status</h4>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Lift</th>
+            <th>Floors Served</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var lift in Model)
+        {
+            <tr>
+                <td>@lift.Name</td>
+                <td>@lift.FloorsServed</td>
+                <td>
+                    @if (lift.IsActive)
+                    {
+                        <span style="color:green;">Active</span>
+                    }
+                    else
+                    {
+                        <span style="color:red;">Under Maintenance</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<hr />
+
+<form asp-action="Join" method="post">
+    <div class="form-group">
+        <label>Select Destination Floor</label>
+        <select name="destinationFloor" class="form-control" required>
+            <option value="">-- Select Floor --</option>
+            @for (int i = 1; i <= 12; i++)
+            {
+                <option value="@i">Floor @i</option>
+            }
+        </select>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Join Queue</button>
+
+    @if (ViewBag.Error != null)
+    {
+        <p style="color:red;">@ViewBag.Error</p>
+    }
+</form>

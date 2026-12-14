@@ -1,0 +1,50 @@
+﻿@model IEnumerable<SmartLiftQueueSystem.Models.Queue>
+
+@{
+    ViewData["Title"] = "Now Boarding";
+}
+
+<h2>Student Dashboard</h2>
+
+<ul class="nav nav-tabs" style="margin-bottom:20px;">
+    <li class="nav-item">
+        <a class="nav-link" asp-controller="Queue" asp-action="Dashboard">Dashboard</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" asp-controller="Queue" asp-action="NowBoarding">Now Boarding</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-controller="Queue" asp-action="History">History</a>
+    </li>
+</ul>
+
+<div class="page-panel">
+    <h4>Now Boarding</h4>
+
+    @if (!Model.Any())
+    {
+        <p><em>No one is currently boarding.</em></p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Lift</th>
+                    <th>Student</th>
+                    <th>Destination Floor</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Lift.Name</td>
+                        <td>@item.Student.FullName</td>
+                        <td>@item.DestinationFloor</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

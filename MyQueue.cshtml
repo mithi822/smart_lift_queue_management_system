@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "My Queue";
+}
+
+<h2>My Queue Status</h2>
+
+<table class="table">
+    <tr>
+        <th>Queue ID</th>
+        <td>@ViewBag.QueueId</td>
+    </tr>
+    <tr>
+        <th>Destination Floor</th>
+        <td>@ViewBag.DestinationFloor</td>
+    </tr>
+    <tr>
+        <th>Recommended Lift</th>
+        <td>@ViewBag.LiftName</td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td>@ViewBag.Status</td>
+    </tr>
+    <tr>
+        <th>Your Position</th>
+        <td>@ViewBag.Position</td>
+    </tr>
+    <tr>
+        <th>Estimated Waiting Time</th>
+        <td>@ViewBag.EstimatedMinutes minutes</td>
+    </tr>
+</table>
+@if (ViewBag.Status == "Waiting")
+{
+    <form asp-action="Cancel" method="post">
+        <input type="hidden" name="queueId" value="@ViewBag.QueueId" />
+        <button type="submit" class="btn btn-danger">Cancel Queue</button>
+    </form>
+}

@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Lift Breakdown";
+}
+
+<h2>Admin - Lift Breakdown</h2>
+
+<ul class="nav nav-tabs" style="margin-bottom:20px;">
+    <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Dashboard">Dashboard</a></li>
+    <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Overview">Overview</a></li>
+    <li class="nav-item"><a class="nav-link active" asp-controller="Admin" asp-action="LiftBreakdown">Lift Breakdown</a></li>
+    <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="History">History</a></li>
+</ul>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Lift</th>
+            <th>Waiting</th>
+            <th>Boarding</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (dynamic stat in ViewBag.LiftStats)
+        {
+            <tr>
+                <td>@stat.LiftName</td>
+                <td>@stat.Waiting</td>
+                <td>@stat.Boarding</td>
+            </tr>
+        }
+    </tbody>
+</table>
